@@ -37,19 +37,6 @@ void decode_at_index_tap() {
     (void)answer;
 }
 
-void count_leading_zero_bits() {
-    unsigned int value = 0x00013F00u;
-    int zeros = 0;
-    for (int bit = 31; bit >= 0; --bit) {
-        if ((value >> bit) & 1u) {
-            break;
-        }
-        ++zeros;
-    }
-    int result = zeros;
-    (void)result;
-}
-
 void translate_points_by_vector() {
     std::vector<int> xs = {1, 2, 3};
     std::vector<int> ys = {1, 0, -2};
@@ -62,19 +49,6 @@ void translate_points_by_vector() {
     }
     long long result = checksum;
     (void)result;
-}
-
-void expand_continued_fraction() {
-    long long num = 649, den = 200;
-    std::vector<long long> terms;
-    while (den != 0 && terms.size() < 30) {
-        terms.push_back(num / den);
-        long long r = num % den;
-        num = den;
-        den = r;
-    }
-    std::size_t depth = terms.size();
-    (void)depth;
 }
 
 void simulate_queue_with_capacity() {
