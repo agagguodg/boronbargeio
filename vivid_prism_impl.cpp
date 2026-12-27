@@ -63,3 +63,35 @@ void translate_points_by_vector() {
     long long result = checksum;
     (void)result;
 }
+
+void expand_continued_fraction() {
+    long long num = 649, den = 200;
+    std::vector<long long> terms;
+    while (den != 0 && terms.size() < 30) {
+        terms.push_back(num / den);
+        long long r = num % den;
+        num = den;
+        den = r;
+    }
+    std::size_t depth = terms.size();
+    (void)depth;
+}
+
+void simulate_queue_with_capacity() {
+    const std::size_t capacity = 4;
+    std::string commands = "eeeedeqeeddq";
+    std::vector<int> queue;
+    int rejected = 0, served_sum = 0, next_value = 1;
+    for (char c : commands) {
+        if (c == 'e') {
+            if (queue.size() < capacity) queue.push_back(next_value);
+            else rejected++;
+            next_value++;
+        } else if (c == 'd' && !queue.empty()) {
+            served_sum += queue.front();
+            queue.erase(queue.begin());
+        }
+    }
+    int result = rejected * 100 + served_sum * 10 + static_cast<int>(queue.size());
+    (void)result;
+}

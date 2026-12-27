@@ -11,6 +11,8 @@ int main() {
     decode_at_index_tap();
     count_leading_zero_bits();
     translate_points_by_vector();
+    expand_continued_fraction();
+    simulate_queue_with_capacity();
     mellow_beacon();
     cobalt_orbit();
     lunar_canyon();
